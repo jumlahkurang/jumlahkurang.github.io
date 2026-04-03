@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran - Kalimat Matematika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom Styles for smooth transitions and styling */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0fdfa; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .radio-custom:checked + div {
+            border-color: #0d9488;
+            background-color: #e6fffa;
+        }
+        .radio-custom:checked + div .radio-icon {
+            background-color: #0d9488;
+            border-color: #0d9488;
+        }
+        
+        /* Animasi Background Lingkaran Besar Kecil */
+        .bg-shapes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; pointer-events: none; }
+        .shape { position: absolute; border-radius: 50%; opacity: 0.4; filter: blur(40px); animation: floatAnim 10s infinite ease-in-out alternate; }
+        @keyframes floatAnim {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-50px) scale(1.1); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 bg-slate-50 relative min-h-screen">
+
+    <!-- Background Shapes Animasi -->
+    <div class="bg-shapes">
+        <div class="shape bg-teal-300 w-96 h-96 -top-20 -left-20" style="animation-delay: 0s;"></div>
+        <div class="shape bg-amber-300 w-[500px] h-[500px] bottom-0 right-0" style="animation-delay: -2s;"></div>
+        <div class="shape bg-blue-300 w-64 h-64 top-1/3 left-1/2 transform -translate-x-1/2" style="animation-delay: -4s;"></div>
+        <div class="shape bg-emerald-200 w-40 h-40 bottom-20 left-20" style="animation-delay: -6s;"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-teal-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-calculator"></i> Math+-
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="navigate('home')" class="hover:text-teal-200 transition font-medium">Beranda</button>
+                <button onclick="navigate('materi')" class="hover:text-teal-200 transition font-medium">Materi</button>
+                <button onclick="navigate('identitas')" class="hover:text-teal-200 transition font-medium">Kuis</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 relative">
+
+        <!-- Custom Notification Modal (Replaces alert) -->
+        <div id="toast" class="fixed top-20 right-5 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 opacity-0 translate-x-full z-50 flex items-center gap-3">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="toastMessage">Pesan Error</span>
+        </div>
+
+        <!-- Section: Home -->
+        <section id="home" class="fade-in flex items-center justify-center min-h-[80vh]">
+            <div class="max-w-5xl mx-auto w-full pt-4 pb-12">
+                <div class="text-center mb-16">
+                    <div class="inline-block bg-teal-100 text-teal-700 px-5 py-2 rounded-full font-bold mb-6 tracking-wide text-sm border border-teal-200 shadow-sm">
+                        <i class="fa-solid fa-laptop-code mr-2"></i> Media Pembelajaran Interaktif
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-6 tracking-tight leading-tight">
+                        Bab 2: Kalimat Matematika
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                        Pelajari konsep penjumlahan dan pengurangan bilangan cacah dengan mudah, lalu uji kemampuanmu melalui kuis interaktif yang menyenangkan.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 px-4">
+                    <!-- Menu 1: Materi -->
+                    <div onclick="navigate('materi')" class="group cursor-pointer bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden flex flex-col h-full text-white">
+                        <!-- Decorative background circle -->
+                        <div class="absolute top-0 right-0 -mt-6 -mr-6 w-40 h-40 bg-white/10 rounded-full z-0 transition-transform duration-500 group-hover:scale-[2.5]"></div>
+                        
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-sm group-hover:bg-white group-hover:text-teal-600 transition-colors duration-300 transform group-hover:rotate-6">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3 group-hover:text-teal-100 transition-colors">Belajar Materi</h3>
+                            <p class="text-teal-50 leading-relaxed mb-8 flex-grow">
+                                Pahami konsep dasar kalimat matematika, penjumlahan, dan pengurangan dengan ilustrasi dan contoh kasus yang mudah dimengerti.
+                            </p>
+                            <div class="font-bold flex items-center mt-auto text-lg text-white">
+                                Mulai Belajar <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-3 transition-transform duration-300"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Menu 2: Kuis -->
+                    <div onclick="navigate('identitas')" class="group cursor-pointer bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden flex flex-col h-full text-white">
+                        <!-- Decorative background circle -->
+                        <div class="absolute top-0 right-0 -mt-6 -mr-6 w-40 h-40 bg-white/10 rounded-full z-0 transition-transform duration-500 group-hover:scale-[2.5]"></div>
+                        
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm text-white rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-sm group-hover:bg-white group-hover:text-orange-500 transition-colors duration-300 transform group-hover:-rotate-6">
+                                <i class="fa-solid fa-pen-clip"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-100 transition-colors">Kuis Interaktif</h3>
+                            <p class="text-amber-50 leading-relaxed mb-8 flex-grow">
+                                Uji pemahamanmu dengan 15 soal latihan. Dapatkan rincian nilai di akhir sesi dan unduh laporannya ke format Microsoft Word.
+                            </p>
+                            <div class="font-bold flex items-center mt-auto text-lg text-white">
+                                Mulai Kuis <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-3 transition-transform duration-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Materi -->
+        <section id="materi" class="hidden fade-in">
+            <button onclick="navigate('home')" class="mb-6 text-slate-500 hover:text-teal-600 font-semibold transition flex items-center bg-white/80 backdrop-blur px-5 py-2 rounded-full shadow-sm border border-slate-200 w-max hover:bg-teal-50">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Beranda
+            </button>
+            
+            <div class="mb-8 text-center">
+                <h1 class="text-3xl font-bold text-slate-800">Materi Pembelajaran</h1>
+                <p class="text-slate-500 mt-2">Pahami konsep dasar kalimat matematika di bawah ini.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Materi Penjumlahan -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-4 border-blue-500 p-6 hover:shadow-xl transition">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-blue-100 text-blue-600 p-3 rounded-lg text-2xl">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800">Penjumlahan</h2>
+                    </div>
+                    <p class="text-slate-600 mb-4">
+                        Penjumlahan berarti menggabungkan atau menambahkan suatu bilangan dengan bilangan lain sehingga hasilnya menjadi lebih besar.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                        <p class="font-semibold text-slate-700 mb-2"><i class="fa-solid fa-lightbulb text-amber-400 mr-2"></i>Contoh Kasus:</p>
+                        <p class="text-slate-600 italic mb-2">"Budi memiliki 5 buah apel. Kemudian, Ayah membelikan Budi 3 buah apel lagi. Berapa total apel Budi sekarang?"</p>
+                        <p class="font-bold text-slate-800">Kalimat Matematika:</p>
+                        <div class="bg-white px-4 py-2 mt-1 rounded text-center text-xl font-mono text-blue-600 shadow-inner">
+                            5 + 3 = 8
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Materi Pengurangan -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-4 border-red-500 p-6 hover:shadow-xl transition">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-red-100 text-red-600 p-3 rounded-lg text-2xl">
+                            <i class="fa-solid fa-minus"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800">Pengurangan</h2>
+                    </div>
+                    <p class="text-slate-600 mb-4">
+                        Pengurangan berarti mengambil atau mengurangi sebagian atau seluruhnya dari suatu jumlah sehingga hasilnya menjadi lebih kecil.
+                    </p>
+                    <div class="bg-red-50 p-4 rounded-lg border border-red-100">
+                        <p class="font-semibold text-slate-700 mb-2"><i class="fa-solid fa-lightbulb text-amber-400 mr-2"></i>Contoh Kasus:</p>
+                        <p class="text-slate-600 italic mb-2">"Ani memiliki 10 buah permen. Ani memakan 4 buah permen tersebut. Berapa sisa permen Ani?"</p>
+                        <p class="font-bold text-slate-800">Kalimat Matematika:</p>
+                        <div class="bg-white px-4 py-2 mt-1 rounded text-center text-xl font-mono text-red-600 shadow-inner">
+                            10 - 4 = 6
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="navigate('identitas')" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-full font-bold shadow-md transition">
+                    Lanjut ke Kuis <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Section: Identitas Form -->
+        <section id="identitas" class="hidden fade-in">
+            <button onclick="navigate('home')" class="mb-6 text-slate-500 hover:text-teal-600 font-semibold transition flex items-center bg-white/80 backdrop-blur px-5 py-2 rounded-full shadow-sm border border-slate-200 w-max hover:bg-teal-50">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+            </button>
+
+            <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-xl p-8 border-t-4 border-teal-500">
+                <h2 class="text-2xl font-bold text-center text-slate-800 mb-6">Identitas Peserta Kuis</h2>
+                <p class="text-center text-slate-500 mb-6">Silakan isi data diri kamu sebelum memulai kuis.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="inputNama" placeholder="Contoh: Fudak WInduko" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Asal Sekolah</label>
+                        <input type="text" id="inputSekolah" placeholder="Contoh: SDN Ngadirejo 03" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
+                        <input type="text" id="inputKelas" placeholder="Isi manual, Contoh: Kelas 3A" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                    </div>
+                    
+                    <button onclick="startQuiz()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-lg shadow transition mt-6">
+                        Mulai Kuis Sekarang <i class="fa-solid fa-play ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Kuis -->
+        <section id="kuis" class="hidden fade-in">
+            <button onclick="if(confirm('Yakin ingin kembali? Progres kuis kamu tidak akan tersimpan.')) navigate('home')" class="mb-4 text-slate-500 hover:text-red-500 font-semibold transition flex items-center bg-white/80 backdrop-blur px-5 py-2 rounded-full shadow-sm border border-slate-200 w-max hover:bg-red-50">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Batal & Kembali
+            </button>
+
+            <div class="flex justify-between items-center mb-6 bg-white p-4 rounded-xl shadow">
+                <div class="text-slate-700 font-bold">
+                    <i class="fa-solid fa-user-graduate mr-2 text-teal-600"></i> <span id="displayNama">Nama</span>
+                </div>
+                <div class="text-teal-600 font-bold bg-teal-50 px-4 py-1 rounded-full border border-teal-200">
+                    Kuis Bilangan Cacah
+                </div>
+            </div>
+
+            <div id="quizContainer" class="space-y-6">
+                <!-- Pertanyaan akan di-render di sini menggunakan JavaScript -->
+            </div>
+
+            <div class="mt-8 text-center bg-white p-6 rounded-xl shadow border-t border-slate-100">
+                <button onclick="submitQuiz()" class="bg-amber-500 hover:bg-amber-600 text-white text-lg px-10 py-3 rounded-full font-bold shadow-lg transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Kumpulkan Jawaban
+                </button>
+            </div>
+        </section>
+
+        <!-- Section: Hasil Kuis -->
+        <section id="hasil" class="hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-teal-600 p-6 text-center text-white">
+                        <i class="fa-solid fa-trophy text-5xl text-amber-300 mb-4"></i>
+                        <h2 class="text-3xl font-bold">Kuis Selesai!</h2>
+                        <p class="mt-2 text-teal-100">Kerja bagus, <span id="resultNama" class="font-semibold">Nama</span>!</p>
+                    </div>
+
+                    <div class="p-8">
+                        <div class="grid grid-cols-3 gap-4 mb-8 text-center">
+                            <div class="bg-green-50 border border-green-200 p-4 rounded-xl">
+                                <div class="text-green-500 text-3xl font-bold mb-1" id="scoreBenar">0</div>
+                                <div class="text-slate-600 font-medium text-sm">Jawaban Benar</div>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 p-4 rounded-xl">
+                                <div class="text-red-500 text-3xl font-bold mb-1" id="scoreSalah">0</div>
+                                <div class="text-slate-600 font-medium text-sm">Jawaban Salah</div>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                                <div class="text-blue-600 text-3xl font-bold mb-1" id="scoreNilai">0</div>
+                                <div class="text-slate-600 font-medium text-sm">Nilai Akhir</div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold shadow-md transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-file-word text-xl"></i> Download Hasil ke Word
+                            </button>
+                            <button onclick="resetApp()" class="ml-4 bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-3 rounded-full font-bold transition">
+                                <i class="fa-solid fa-rotate-right mr-2"></i> Ulangi Kuis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hidden Div For Word Export Generation -->
+    <div id="wordExportTemplate" style="display: none;"></div>
+
+    <script>
+        // Data Soal (15 Soal)
+        const questions = [
+            { id: 1, text: "Hasil dari 12 + 15 adalah...", options: ["25", "26", "27", "28"], answer: "27" },
+            { id: 2, text: "Ibu membeli 10 apel, lalu membeli lagi 5 apel. Kalimat matematikanya adalah...", options: ["10 - 5 = 5", "10 + 5 = 15", "15 - 10 = 5", "5 + 15 = 20"], answer: "10 + 5 = 15" },
+            { id: 3, text: "Hasil dari 25 - 10 adalah...", options: ["10", "15", "20", "35"], answer: "15" },
+            { id: 4, text: "Ayah punya 30 ekor ayam, dijual 12 ekor. Sisa ayam ayah adalah...", options: ["16", "17", "18", "19"], answer: "18" },
+            { id: 5, text: "Hasil dari 45 + 20 adalah...", options: ["55", "60", "65", "70"], answer: "65" },
+            { id: 6, text: "Hasil dari 50 - 25 adalah...", options: ["15", "20", "25", "30"], answer: "25" },
+            { id: 7, text: "Paman memanen 120 mangga dan 35 jeruk. Total buah yang dipanen adalah...", options: ["145", "150", "155", "160"], answer: "155" },
+            { id: 8, text: "Di sebuah toko ada 80 buku tulis. Terjual 45 buku. Kalimat matematika yang tepat adalah...", options: ["80 + 45 = 125", "80 - 45 = 35", "45 + 35 = 80", "45 - 80 = 35"], answer: "80 - 45 = 35" },
+            { id: 9, text: "Hasil dari 110 + 40 adalah...", options: ["140", "150", "160", "170"], answer: "150" },
+            { id: 10, text: "Hasil dari 200 - 85 adalah...", options: ["105", "115", "125", "135"], answer: "115" },
+            { id: 11, text: "Kakak memiliki 75 kelereng, diberikan kepada adik 20 kelereng. Berapa sisa kelereng kakak?", options: ["45", "50", "55", "60"], answer: "55" },
+            { id: 12, text: "60 + ... = 100. Bilangan yang tepat untuk mengisi titik-titik adalah...", options: ["20", "30", "40", "50"], answer: "40" },
+            { id: 13, text: "... - 15 = 30. Bilangan yang tepat untuk mengisi titik-titik adalah...", options: ["35", "40", "45", "50"], answer: "45" },
+            { id: 14, text: "Terdapat 150 siswa di sekolah, 70 di antaranya perempuan. Berapa jumlah siswa laki-laki?", options: ["70", "80", "90", "100"], answer: "80" },
+            { id: 15, text: "Hasil dari 88 + 12 adalah...", options: ["90", "100", "110", "120"], answer: "100" }
+        ];
+
+        // State Aplikasi
+        let userProfile = { nama: '', sekolah: '', kelas: '' };
+        let userAnswers = {};
+        let quizResults = { benar: 0, salah: 0, nilai: 0, rincian: [] };
+
+        // Fungsi Navigasi
+        function navigate(sectionId) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const sections = ['home', 'materi', 'identitas', 'kuis', 'hasil'];
+            sections.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        // Custom Toast / Pesan Error
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.remove('opacity-0', 'translate-x-full');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-full');
+            }, 3000);
+        }
+
+        // Mulai Kuis
+        function startQuiz() {
+            const nama = document.getElementById('inputNama').value.trim();
+            const sekolah = document.getElementById('inputSekolah').value.trim();
+            const kelas = document.getElementById('inputKelas').value.trim();
+
+            if (!nama || !sekolah || !kelas) {
+                showToast("Harap isi Nama Lengkap, Asal Sekolah, dan Kelas!");
+                return;
+            }
+
+            userProfile = { nama, sekolah, kelas };
+            document.getElementById('displayNama').innerText = userProfile.nama;
+            
+            renderQuiz();
+            navigate('kuis');
+        }
+
+        // Render HTML Soal Kuis
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            userAnswers = {}; // reset answers
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = "bg-white p-6 rounded-xl shadow border border-slate-100";
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    const uniqueId = `q${q.id}_opt${optIndex}`;
+                    optionsHtml += `
+                        <label class="block relative cursor-pointer mb-3">
+                            <input type="radio" name="q${q.id}" value="${opt}" class="sr-only radio-custom" onchange="saveAnswer(${q.id}, '${opt}')">
+                            <div class="p-4 border-2 border-slate-200 rounded-lg transition flex items-center hover:bg-slate-50">
+                                <div class="w-5 h-5 rounded-full border-2 border-slate-300 mr-4 radio-icon flex items-center justify-center"></div>
+                                <span class="text-slate-700 font-medium">${opt}</span>
+                            </div>
+                        </label>
+                    `;
+                });
+
+                questionDiv.innerHTML = `
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">
+                        <span class="bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-sm mr-2">Soal ${index + 1}</span>
+                        <br class="md:hidden mt-2"/>
+                        <span class="mt-2 inline-block">${q.text}</span>
+                    </h3>
+                    <div class="mt-4">
+                        ${optionsHtml}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Simpan Jawaban Sementara
+        window.saveAnswer = function(questionId, answer) {
+            userAnswers[questionId] = answer;
+        }
+
+        // Kumpulkan Kuis & Hitung Nilai
+        function submitQuiz() {
+            // Validasi apakah semua soal dijawab
+            if (Object.keys(userAnswers).length < questions.length) {
+                showToast(`Kamu baru menjawab ${Object.keys(userAnswers).length} dari ${questions.length} soal. Silakan lengkapi!`);
+                return;
+            }
+
+            let benar = 0;
+            let salah = 0;
+            let rincian = [];
+
+            questions.forEach(q => {
+                const isCorrect = userAnswers[q.id] === q.answer;
+                if (isCorrect) {
+                    benar++;
+                } else {
+                    salah++;
+                }
+                
+                rincian.push({
+                    soal: q.text,
+                    jawabanSiswa: userAnswers[q.id],
+                    kunciJawaban: q.answer,
+                    status: isCorrect ? 'Benar' : 'Salah'
+                });
+            });
+
+            // Rumus Nilai = (Benar * 20) / 3
+            let hitungNilai = (benar * 20) / 3;
+            let nilaiAkhir = Math.round(hitungNilai * 100) / 100; // Bulatkan 2 desimal
+
+            quizResults = { benar, salah, nilai: nilaiAkhir, rincian };
+
+            // Tampilkan Hasil di UI
+            document.getElementById('resultNama').innerText = userProfile.nama;
+            document.getElementById('scoreBenar').innerText = benar;
+            document.getElementById('scoreSalah').innerText = salah;
+            document.getElementById('scoreNilai').innerText = nilaiAkhir;
+
+            navigate('hasil');
+            generateWordContent(); // Persiapkan template HTML untuk Word
+        }
+
+        // Siapkan Template HTML Khusus untuk Export Word
+        function generateWordContent() {
+            let rincianTableRows = '';
+            quizResults.rincian.forEach((item, index) => {
+                let colorStatus = item.status === 'Benar' ? '#15803d' : '#b91c1c'; // Green or Red
+                rincianTableRows += `
+                    <tr>
+                        <td style="text-align: center;">${index + 1}</td>
+                        <td>${item.soal}</td>
+                        <td style="text-align: center;">${item.jawabanSiswa}</td>
+                        <td style="text-align: center;">${item.kunciJawaban}</td>
+                        <td style="text-align: center; color: ${colorStatus}; font-weight: bold;">${item.status}</td>
+                    </tr>
+                `;
+            });
+
+            const wordHTML = `
+                <div style="font-family: Arial, sans-serif;">
+                    <h2 style="text-align: center; color: #0f766e;">Laporan Hasil Kuis: Kalimat Matematika</h2>
+                    <br>
+                    
+                    <h3 style="background-color: #f0fdfa; padding: 5px;">A. Identitas Peserta</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;" border="1">
+                        <tr>
+                            <td style="padding: 8px; width: 30%; background-color: #f8fafc; font-weight: bold;">Nama Lengkap</td>
+                            <td style="padding: 8px;">${userProfile.nama}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; background-color: #f8fafc; font-weight: bold;">Asal Sekolah</td>
+                            <td style="padding: 8px;">${userProfile.sekolah}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; background-color: #f8fafc; font-weight: bold;">Kelas</td>
+                            <td style="padding: 8px;">${userProfile.kelas}</td>
+                        </tr>
+                    </table>
+
+                    <h3 style="background-color: #f0fdfa; padding: 5px;">B. Rangkuman Penilaian</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;" border="1">
+                        <tr style="background-color: #f8fafc;">
+                            <th style="padding: 10px; text-align: center;">Total Benar</th>
+                            <th style="padding: 10px; text-align: center;">Total Salah</th>
+                            <th style="padding: 10px; text-align: center; background-color: #e0f2fe;">NILAI AKHIR</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; text-align: center; font-size: 18px;">${quizResults.benar}</td>
+                            <td style="padding: 10px; text-align: center; font-size: 18px;">${quizResults.salah}</td>
+                            <td style="padding: 10px; text-align: center; font-size: 20px; font-weight: bold; background-color: #e0f2fe;">${quizResults.nilai}</td>
+                        </tr>
+                    </table>
+
+                    <h3 style="background-color: #f0fdfa; padding: 5px;">C. Rincian Jawaban</h3>
+                    <table style="width: 100%; border-collapse: collapse;" border="1">
+                        <tr style="background-color: #f8fafc;">
+                            <th style="padding: 8px; width: 5%;">No</th>
+                            <th style="padding: 8px; width: 45%;">Soal</th>
+                            <th style="padding: 8px; width: 20%;">Jawabanmu</th>
+                            <th style="padding: 8px; width: 20%;">Kunci Jawaban</th>
+                            <th style="padding: 8px; width: 10%;">Status</th>
+                        </tr>
+                        ${rincianTableRows}
+                    </table>
+                </div>
+            `;
+            document.getElementById('wordExportTemplate').innerHTML = wordHTML;
+        }
+
+        // Fitur Download ke Microsoft Word
+        function downloadWord() {
+            const preHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <meta charset='utf-8'>
+                <title>Hasil Kuis ${userProfile.nama}</title>
+            </head><body>`;
+            const postHtml = "</body></html>";
+            
+            const contentHTML = document.getElementById('wordExportTemplate').innerHTML;
+            const finalHTML = preHtml + contentHTML + postHtml;
+
+            // Buat Blob untuk Ms Word (.doc)
+            const blob = new Blob(['\ufeff', finalHTML], { type: 'application/msword' });
+            
+            // Nama File Unik
+            const filename = `Hasil_Kuis_${userProfile.nama.replace(/\s+/g, '_')}.doc`;
+            
+            // Trigger Download
+            const downloadLink = document.createElement("a");
+            document.body.appendChild(downloadLink);
+            
+            if (navigator.msSaveOrOpenBlob) {
+                navigator.msSaveOrOpenBlob(blob, filename);
+            } else {
+                const url = URL.createObjectURL(blob);
+                downloadLink.href = url;
+                downloadLink.download = filename;
+                downloadLink.click();
+                URL.revokeObjectURL(url);
+            }
+            document.body.removeChild(downloadLink);
+        }
+
+        // Reset Aplikasi
+        function resetApp() {
+            document.getElementById('inputNama').value = '';
+            document.getElementById('inputSekolah').value = '';
+            document.getElementById('inputKelas').value = '';
+            userProfile = { nama: '', sekolah: '', kelas: '' };
+            userAnswers = {};
+            quizResults = { benar: 0, salah: 0, nilai: 0, rincian: [] };
+            navigate('home');
+        }
+
+    </script>
+</body>
+</html>
